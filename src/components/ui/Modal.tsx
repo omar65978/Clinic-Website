@@ -32,7 +32,9 @@ export function Modal({ isOpen, onClose, title, children, className = '' }: Moda
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-lg font-semibold">{title}</h2>
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Close dialog"
             className="hover:bg-surface-2 text-muted hover:text-text cursor-pointer rounded-full p-[.5rem]"
           >
             X
