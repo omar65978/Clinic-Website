@@ -121,6 +121,10 @@ export function Navbar() {
 
           {/* Mobile Menu Toggle */}
           <button
+            type="button"
+            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-menu"
             className="text-text hover:bg-surface-2 -mr-2 flex items-center justify-center rounded-full p-2 transition-colors md:hidden"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
@@ -131,6 +135,7 @@ export function Navbar() {
 
       {/* Mobile Menu Sheet */}
       <div
+        id="mobile-menu"
         className={`overflow-hidden transition-all duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
           isMobileMenuOpen
             ? 'border-border max-h-[400px] border-b opacity-100'
