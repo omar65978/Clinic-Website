@@ -1,5 +1,6 @@
 import { Button, Input } from '@/components/ui';
 import { useTranslation } from 'react-i18next';
+import i18n from '@/i18n';
 import { AlertCircle } from 'lucide-react';
 import { getLoginSchema } from '@/schemas/auth.schema';
 import { useForm } from 'react-hook-form';
@@ -35,6 +36,17 @@ export default function Page() {
       <div className="flex flex-col gap-1 pb-10">
         <h1 className="text-[32px] font-extrabold">{t('login.hero_title')}</h1>
         <p className="text-faint">{t('login.hero_subtitle')}</p>
+      </div>
+
+      <div className="border-border bg-surface-2 mb-6 rounded-xl border p-4">
+        <p className="text-text text-sm font-semibold">
+          {i18n.language === 'ar' ? 'حساب تجريبي' : 'Demo account'}
+        </p>
+        <p className="text-muted mt-1 text-sm">
+          {i18n.language === 'ar'
+            ? 'سجّل الدخول بـ demo@clarity.clinic / demo1234، أو أنشئ حساباً جديداً.'
+            : 'Sign in with demo@clarity.clinic / demo1234, or create your own account.'}
+        </p>
       </div>
 
       {loginError && (
