@@ -1,27 +1,60 @@
-# Clarity Clinic — Patient Website (React)
+# Clarity Clinic - Patient Portal
 
-This is the starter repository for the Patient-facing booking application.
+The patient-facing side of a clinic system: find a doctor, book an appointment and follow
+it, read prescriptions and manage a profile. Built with **React 19, TypeScript and Vite**
+against a REST API.
 
-## 🚀 Getting Started
+**[Live demo](https://clinic-website-gilt-eight.vercel.app/)**
 
-1. `npm install`
-2. `npm run dev` (Runs on http://localhost:5173)
+## What it does
 
-## 📁 Naming Conventions & Rules
-- **Files:** Use `PascalCase.tsx` for components (e.g. `DoctorCard.tsx`, `BookingForm.tsx`).
-- **Interfaces:** Export interfaces starting with `I` or descriptive names (e.g. `interface DoctorProps`).
-- **State:** Use local state `useState` for UI logic. We have stripped out the complex `authStore.ts` — you must build the authentication logic yourself using Zustand or React Context!
+- Doctor directory and doctor detail pages.
+- A booking flow with a confirmation step.
+- My appointments and my prescriptions for a signed-in patient.
+- Sign in and registration, both with validated forms.
+- Profile page.
+- Arabic and English with a right-to-left layout, switchable at runtime.
+- Route-level code splitting, an error boundary and toast feedback for failed requests.
 
-## 🛠️ Tech Stack
-- React 19 + Vite
-- TypeScript
-- Tailwind CSS v4 (Premium Medical Blue Theme)
-- Axios & TanStack Query (For API fetching)
-- React Router DOM
-- i18next (Arabic / English)
+## Stack
 
-## 📝 Commits
-We enforce **Conventional Commits** using husky and commitlint. Your commits must follow this format:
-- `feat: add login form`
-- `fix: resolve auth token issue`
-- `chore: update packages`
+React 19 · TypeScript · Vite · React Router 7 · TanStack Query · Axios · React Hook Form
+with Zod · i18next (Arabic and English) · Zustand · Tailwind CSS v4 · react-hot-toast ·
+react-error-boundary
+
+## Running it
+
+```bash
+npm install
+cp .env.example .env     # set VITE_API_BASE_URL to the clinic API
+npm run dev              # http://localhost:5173
+npm run build            # type-check and build to dist/
+```
+
+`VITE_API_BASE_URL` is the only configuration the client needs. Auth state is kept in a
+Zustand store with the token in `localStorage`.
+
+## Routes
+
+| Route | Page |
+| --- | --- |
+| `/` | Home |
+| `/login`, `/register` | Sign in, registration |
+| `/doctors`, `/doctors/:id` | Doctor list, doctor detail |
+| `/booking`, `/booking/confirmation` | Booking form, confirmation |
+| `/my-appointments` | The patient's appointments |
+| `/my-prescriptions` | The patient's prescriptions |
+| `/profile` | Profile |
+
+Everything except home, sign-in and registration is behind the authenticated layout.
+
+## Structure
+
+| Path | What it holds |
+| --- | --- |
+| `src/pages/` | One folder per feature: auth, booking, doctors, appointments, prescriptions, profile |
+| `src/api/` | Axios client and the API calls |
+| `src/schemas/` | Zod schemas for the forms |
+| `src/store/` | Zustand auth store |
+| `src/components/` | Shared layout and UI pieces |
+| `public/locales/` | Arabic and English translation files |
