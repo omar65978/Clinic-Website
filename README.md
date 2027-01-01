@@ -31,7 +31,8 @@ npm run dev              # http://localhost:5173
 npm run build            # type-check and build to dist/
 ```
 
-`VITE_API_BASE_URL` is the only configuration the client needs. Auth state is kept in a
+`VITE_API_BASE_URL` is the only configuration the client needs. `.env.production` carries the
+public API base used for the deployed build; `.env` stays local and untracked. Auth state is kept in a
 Zustand store with the token in `localStorage`.
 
 ## Routes
