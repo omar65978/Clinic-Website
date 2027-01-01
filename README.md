@@ -1,10 +1,18 @@
 # Clarity Clinic - Patient Portal
 
 The patient-facing side of a clinic system: find a doctor, book an appointment and follow
-it, read prescriptions and manage a profile. Built with **React 19, TypeScript and Vite**
-against a REST API.
+it, read prescriptions and manage a profile. Built with **React 19, TypeScript and Vite**.
 
 **[Live demo](https://clinic-website-gilt-eight.vercel.app/)**
+
+## Demo account
+
+The deployed build runs on a built-in demo backend, so it works without any external
+service. Sign in with **demo@clarity.clinic / demo1234**, or register a new account.
+
+Demo data lives in the browser (localStorage), so bookings, cancellations and profile
+edits persist per browser and reset when storage is cleared. `resetMockBackend()` in
+`src/api/mockBackend.ts` restores the seed data.
 
 ## What it does
 
@@ -26,14 +34,13 @@ react-error-boundary
 
 ```bash
 npm install
-cp .env.example .env     # set VITE_API_BASE_URL to the clinic API
 npm run dev              # http://localhost:5173
 npm run build            # type-check and build to dist/
 ```
 
-`VITE_API_BASE_URL` is the only configuration the client needs. `.env.production` carries the
-public API base used for the deployed build; `.env` stays local and untracked. Auth state is kept in a
-Zustand store with the token in `localStorage`.
+No configuration is needed: with `VITE_API_BASE_URL` unset the client answers every request
+from `src/api/mockBackend.ts`. Set it to a real clinic API (see `.env.example`) to run
+against that instead. Auth state is kept in a Zustand store with the token in `localStorage`.
 
 ## Routes
 
@@ -54,7 +61,7 @@ Everything except home, sign-in and registration is behind the authenticated lay
 | Path | What it holds |
 | --- | --- |
 | `src/pages/` | One folder per feature: auth, booking, doctors, appointments, prescriptions, profile |
-| `src/api/` | Axios client and the API calls |
+| `src/api/` | Axios client, the API calls, and the demo backend (`mockBackend.ts`) |
 | `src/schemas/` | Zod schemas for the forms |
 | `src/store/` | Zustand auth store |
 | `src/components/` | Shared layout and UI pieces |
