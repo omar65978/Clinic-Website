@@ -1,13 +1,16 @@
 import axios from 'axios';
+import { createMockAdapter } from './mockBackend';
 
-// Base API URL from your Swagger documentation, overridden by local .env
+// Base API URL, overridden by local .env. When it is empty the app runs against the
+// built-in demo backend in ./mockBackend so every screen works without an external API.
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export const apiClient = axios.create({
   baseURL: BASE_URL,
   headers: {
     'Content-Type': 'application/json'
-  }
+  },
+  ...(BASE_URL ? {} : { adapter: createMockAdapter() })
 });
 
 // Request interceptor to automatically add token
